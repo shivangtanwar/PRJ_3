@@ -1,0 +1,19 @@
+{
+  "extends": "solhint:recommended",
+  "rules": {
+    "func-visibility": ["error", {"ignoreConstructors": false}],
+    "state-visibility": "error",
+    "compiler-version": ["error", "^0.6.0 || ^0.7.0 || ^0.8.0"],
+    "avoid-tx-origin": "error",
+    "avoid-suicide": "error",
+    "check-send-result": "error",
+    "no-unused-vars": "warn",
+    "not-rely-on-time": "warn",
+    "no-inline-assembly": "warn",
+    "reason-string": "off",
+    "no-empty-blocks": "warn",
+    "no-complex-fallback": "warn",
+    "max-line-length": "off",
+    "no-console": "off"
+  }
+}

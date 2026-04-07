@@ -1,0 +1,61 @@
+{
+  "version": "1.0",
+  "frozen_at": "",
+  "description": "GuardChain benchmark dataset manifest",
+  "contracts": [
+    {
+      "path": "samples/reentrancy.sol",
+      "source": "sample",
+      "label": "positive",
+      "split": "none",
+      "solc_version": "0.8.28",
+      "swc_ids": ["SWC-107"],
+      "instances": [
+        {
+          "swc_id": "SWC-107",
+          "line_start": 22,
+          "line_end": 26,
+          "description": "External call before state update in withdraw()"
+        }
+      ]
+    },
+    {
+      "path": "samples/overflow.sol",
+      "source": "sample",
+      "label": "positive",
+      "split": "none",
+      "solc_version": "0.7.0",
+      "swc_ids": ["SWC-101"],
+      "instances": [
+        {
+          "swc_id": "SWC-101",
+          "line_start": 16,
+          "line_end": 16,
+          "description": "Unchecked addition in deposit()"
+        },
+        {
+          "swc_id": "SWC-101",
+          "line_start": 22,
+          "line_end": 23,
+          "description": "Unchecked subtraction/addition in transfer()"
+        }
+      ]
+    },
+    {
+      "path": "samples/selfdestruct.sol",
+      "source": "sample",
+      "label": "positive",
+      "split": "none",
+      "solc_version": "0.8.28",
+      "swc_ids": ["SWC-106"],
+      "instances": [
+        {
+          "swc_id": "SWC-106",
+          "line_start": 19,
+          "line_end": 19,
+          "description": "selfdestruct callable by anyone — no access control"
+        }
+      ]
+    }
+  ]
+}

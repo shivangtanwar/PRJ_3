@@ -1,0 +1,32 @@
+version: "3.8"
+
+services:
+  slither:
+    build:
+      context: ./slither
+      dockerfile: Dockerfile
+    volumes:
+      - ../contracts:/contracts:ro
+      - ../artifacts/raw:/output
+    entrypoint: ["slither"]
+    command: ["--help"]
+
+  mythril:
+    build:
+      context: ./mythril
+      dockerfile: Dockerfile
+    volumes:
+      - ../contracts:/contracts:ro
+      - ../artifacts/raw:/output
+    entrypoint: ["myth"]
+    command: ["--help"]
+
+  echidna:
+    build:
+      context: ./echidna
+      dockerfile: Dockerfile
+    volumes:
+      - ../contracts:/contracts:ro
+      - ../artifacts/raw:/output
+    entrypoint: ["echidna"]
+    command: ["--help"]

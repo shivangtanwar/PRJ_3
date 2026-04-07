@@ -1,0 +1,612 @@
+{
+    "_meta": {
+        "description": "Ground truth annotations for 47-contract benchmark (33 positive + 14 negative)",
+        "created": "2026-02-28",
+        "updated": "2026-03-18",
+        "status": "FROZEN",
+        "n_contracts": 47,
+        "n_positive": 33,
+        "n_negative": 14,
+        "n_instances": 47,
+        "matching_rule": "Eval Spec v4: SWC match + file match + (50% overlap OR containment OR gap<=2)"
+    },
+    "contracts": [
+        {
+            "file": "reentrancy.sol",
+            "category": "positive",
+            "solc": "0.8.28",
+            "instances": [
+                {
+                    "swc_id": "SWC-107",
+                    "line_start": 17,
+                    "line_end": 27,
+                    "description": "Reentrancy: external call L22 before state update L26"
+                }
+            ]
+        },
+        {
+            "file": "simple_dao.sol",
+            "category": "positive",
+            "solc": "0.6.12",
+            "instances": [
+                {
+                    "swc_id": "SWC-107",
+                    "line_start": 21,
+                    "line_end": 30,
+                    "description": "Reentrancy: call.value L25 before state update L28"
+                },
+                {
+                    "swc_id": "SWC-104",
+                    "line_start": 32,
+                    "line_end": 39,
+                    "description": "Unchecked send: msg.sender.send L37 return unchecked"
+                }
+            ]
+        },
+        {
+            "file": "multisig_wallet.sol",
+            "category": "positive",
+            "solc": "0.8.28",
+            "instances": [
+                {
+                    "swc_id": "SWC-105",
+                    "line_start": 92,
+                    "line_end": 104,
+                    "description": "Missing confirmation count check in executeTransaction"
+                },
+                {
+                    "swc_id": "SWC-107",
+                    "line_start": 98,
+                    "line_end": 103,
+                    "description": "External call after state update in executeTransaction"
+                }
+            ]
+        },
+        {
+            "file": "reentrancy_dao.sol",
+            "category": "positive",
+            "solc": "0.8.28",
+            "instances": [
+                {
+                    "swc_id": "SWC-107",
+                    "line_start": 18,
+                    "line_end": 24,
+                    "description": "Reentrancy: call L20 before state update L22-23"
+                }
+            ]
+        },
+        {
+            "file": "cross_reentrancy.sol",
+            "category": "positive",
+            "solc": "0.6.12",
+            "instances": [
+                {
+                    "swc_id": "SWC-107",
+                    "line_start": 22,
+                    "line_end": 28,
+                    "description": "Reentrancy: call.value L25 before state update L27"
+                }
+            ]
+        },
+        {
+            "file": "overflow.sol",
+            "category": "positive",
+            "solc": "0.7.6",
+            "instances": [
+                {
+                    "swc_id": "SWC-101",
+                    "line_start": 13,
+                    "line_end": 16,
+                    "description": "Integer overflow: balances += msg.value (solc <0.8)"
+                },
+                {
+                    "swc_id": "SWC-101",
+                    "line_start": 18,
+                    "line_end": 23,
+                    "description": "Integer overflow/underflow in transfer (solc <0.8)"
+                }
+            ]
+        },
+        {
+            "file": "token_sale.sol",
+            "category": "positive",
+            "solc": "0.7.6",
+            "instances": [
+                {
+                    "swc_id": "SWC-101",
+                    "line_start": 26,
+                    "line_end": 38,
+                    "description": "Integer overflow: numTokens * tokenPrice and totalSupply +="
+                },
+                {
+                    "swc_id": "SWC-104",
+                    "line_start": 47,
+                    "line_end": 51,
+                    "description": "Unchecked call return in withdraw()"
+                }
+            ]
+        },
+        {
+            "file": "overflow_counter.sol",
+            "category": "positive",
+            "solc": "0.7.6",
+            "instances": [
+                {
+                    "swc_id": "SWC-101",
+                    "line_start": 11,
+                    "line_end": 13,
+                    "description": "Integer overflow: counter += amount"
+                },
+                {
+                    "swc_id": "SWC-101",
+                    "line_start": 16,
+                    "line_end": 19,
+                    "description": "Integer overflow: contributions += msg.value"
+                }
+            ]
+        },
+        {
+            "file": "overflow_multiply.sol",
+            "category": "positive",
+            "solc": "0.7.6",
+            "instances": [
+                {
+                    "swc_id": "SWC-101",
+                    "line_start": 16,
+                    "line_end": 19,
+                    "description": "Integer overflow: units * pricePerUnit"
+                }
+            ]
+        },
+        {
+            "file": "access_control.sol",
+            "category": "positive",
+            "solc": "0.8.28",
+            "instances": [
+                {
+                    "swc_id": "SWC-115",
+                    "line_start": 22,
+                    "line_end": 25,
+                    "description": "tx.origin authentication in transferOwnership"
+                },
+                {
+                    "swc_id": "SWC-105",
+                    "line_start": 28,
+                    "line_end": 33,
+                    "description": "Unprotected ether withdrawal: drainFunds no access control"
+                }
+            ]
+        },
+        {
+            "file": "txorigin_wallet.sol",
+            "category": "positive",
+            "solc": "0.8.28",
+            "instances": [
+                {
+                    "swc_id": "SWC-115",
+                    "line_start": 16,
+                    "line_end": 20,
+                    "description": "tx.origin for authorization in transferTo"
+                }
+            ]
+        },
+        {
+            "file": "txorigin_multisig.sol",
+            "category": "positive",
+            "solc": "0.8.28",
+            "instances": [
+                {
+                    "swc_id": "SWC-115",
+                    "line_start": 18,
+                    "line_end": 21,
+                    "description": "tx.origin used for access control in addSigner"
+                }
+            ]
+        },
+        {
+            "file": "unchecked_transfer.sol",
+            "category": "positive",
+            "solc": "0.8.28",
+            "instances": [
+                {
+                    "swc_id": "SWC-104",
+                    "line_start": 18,
+                    "line_end": 22,
+                    "description": "Unchecked call return value in withdraw"
+                }
+            ]
+        },
+        {
+            "file": "deprecated_constructor.sol",
+            "category": "positive",
+            "solc": "0.6.12",
+            "instances": [
+                {
+                    "swc_id": "SWC-100",
+                    "line_start": 12,
+                    "line_end": 14,
+                    "description": "Default visibility on state vars owner, value"
+                },
+                {
+                    "swc_id": "SWC-108",
+                    "line_start": 26,
+                    "line_end": 27,
+                    "description": "State variable shadowing: DeprecatedConstructor.value shadows Base.value"
+                }
+            ]
+        },
+        {
+            "file": "default_visibility.sol",
+            "category": "positive",
+            "solc": "0.6.12",
+            "instances": [
+                {
+                    "swc_id": "SWC-100",
+                    "line_start": 14,
+                    "line_end": 16,
+                    "description": "Default visibility on setOwner function"
+                },
+                {
+                    "swc_id": "SWC-100",
+                    "line_start": 19,
+                    "line_end": 23,
+                    "description": "Default visibility on withdrawFunds function"
+                }
+            ]
+        },
+        {
+            "file": "selfdestruct.sol",
+            "category": "positive",
+            "solc": "0.8.28",
+            "instances": [
+                {
+                    "swc_id": "SWC-106",
+                    "line_start": 17,
+                    "line_end": 19,
+                    "description": "Unprotected selfdestruct: destroy callable by anyone"
+                }
+            ]
+        },
+        {
+            "file": "selfdestruct_factory.sol",
+            "category": "positive",
+            "solc": "0.8.28",
+            "instances": [
+                {
+                    "swc_id": "SWC-106",
+                    "line_start": 19,
+                    "line_end": 21,
+                    "description": "Unprotected selfdestruct: kill callable by anyone"
+                }
+            ]
+        },
+        {
+            "file": "killable_token.sol",
+            "category": "positive",
+            "solc": "0.8.28",
+            "instances": [
+                {
+                    "swc_id": "SWC-106",
+                    "line_start": 27,
+                    "line_end": 29,
+                    "description": "Unprotected selfdestruct: destroy callable by anyone"
+                }
+            ]
+        },
+        {
+            "file": "delegate_proxy.sol",
+            "category": "positive",
+            "solc": "0.8.28",
+            "instances": [
+                {
+                    "swc_id": "SWC-112",
+                    "line_start": 19,
+                    "line_end": 23,
+                    "description": "Delegatecall to user-supplied address in forward()"
+                }
+            ]
+        },
+        {
+            "file": "delegate_storage.sol",
+            "category": "positive",
+            "solc": "0.8.28",
+            "instances": [
+                {
+                    "swc_id": "SWC-112",
+                    "line_start": 18,
+                    "line_end": 22,
+                    "description": "Delegatecall to arbitrary address in execute()"
+                }
+            ]
+        },
+        {
+            "file": "proxy_wallet.sol",
+            "category": "positive",
+            "solc": "0.8.28",
+            "instances": [
+                {
+                    "swc_id": "SWC-112",
+                    "line_start": 16,
+                    "line_end": 19,
+                    "description": "Unguarded delegatecall in fallback"
+                }
+            ]
+        },
+        {
+            "file": "timelock_vault.sol",
+            "category": "positive",
+            "solc": "0.8.28",
+            "instances": [
+                {
+                    "swc_id": "SWC-116",
+                    "line_start": 30,
+                    "line_end": 41,
+                    "description": "Timestamp dependence for unlock time logic"
+                },
+                {
+                    "swc_id": "SWC-120",
+                    "line_start": 53,
+                    "line_end": 66,
+                    "description": "Weak randomness: keccak256(block.timestamp, block.difficulty)"
+                }
+            ]
+        },
+        {
+            "file": "timestamp_lottery.sol",
+            "category": "positive",
+            "solc": "0.8.28",
+            "instances": [
+                {
+                    "swc_id": "SWC-116",
+                    "line_start": 22,
+                    "line_end": 29,
+                    "description": "block.timestamp used for winner selection"
+                }
+            ]
+        },
+        {
+            "file": "assert_violation.sol",
+            "category": "positive",
+            "solc": "0.8.28",
+            "instances": [
+                {
+                    "swc_id": "SWC-110",
+                    "line_start": 20,
+                    "line_end": 22,
+                    "description": "assert used for input validation"
+                },
+                {
+                    "swc_id": "SWC-110",
+                    "line_start": 28,
+                    "line_end": 30,
+                    "description": "assert for breakable invariant (balance == totalDeposits)"
+                }
+            ]
+        },
+        {
+            "file": "assert_guard.sol",
+            "category": "positive",
+            "solc": "0.8.28",
+            "instances": [
+                {
+                    "swc_id": "SWC-110",
+                    "line_start": 17,
+                    "line_end": 20,
+                    "description": "assert misuse in user-controllable context"
+                }
+            ]
+        },
+        {
+            "file": "staking_pool.sol",
+            "category": "positive",
+            "solc": "0.8.28",
+            "instances": [
+                {
+                    "swc_id": "SWC-128",
+                    "line_start": 54,
+                    "line_end": 68,
+                    "description": "DoS via unbounded loop over stakers array"
+                }
+            ]
+        },
+        {
+            "file": "erc20_approval_race.sol",
+            "category": "positive",
+            "solc": "0.8.28",
+            "instances": [
+                {
+                    "swc_id": "SWC-114",
+                    "line_start": 42,
+                    "line_end": 45,
+                    "description": "ERC-20 approve race condition: direct allowance overwrite enables front-running"
+                }
+            ]
+        },
+        {
+            "file": "erc20_reentrancy.sol",
+            "category": "positive",
+            "solc": "0.8.28",
+            "instances": [
+                {
+                    "swc_id": "SWC-107",
+                    "line_start": 30,
+                    "line_end": 38,
+                    "description": "Reentrancy: _notifyReceiver callback L33 before balance update L36-37"
+                },
+                {
+                    "swc_id": "SWC-107",
+                    "line_start": 56,
+                    "line_end": 65,
+                    "description": "Reentrancy: _notifyReceiver callback L60 before balance update L62-63"
+                }
+            ]
+        },
+        {
+            "file": "erc20_overflow_mint.sol",
+            "category": "positive",
+            "solc": "0.7.6",
+            "instances": [
+                {
+                    "swc_id": "SWC-101",
+                    "line_start": 35,
+                    "line_end": 38,
+                    "description": "Integer overflow: totalSupply + amount and balanceOf + amount (solc <0.8)"
+                },
+                {
+                    "swc_id": "SWC-101",
+                    "line_start": 42,
+                    "line_end": 45,
+                    "description": "Integer overflow: balanceOf[to] + amount in transfer (solc <0.8)"
+                }
+            ]
+        },
+        {
+            "file": "erc20_unchecked_transfer.sol",
+            "category": "positive",
+            "solc": "0.8.28",
+            "instances": [
+                {
+                    "swc_id": "SWC-104",
+                    "line_start": 41,
+                    "line_end": 45,
+                    "description": "Unchecked call: treasury.call return value not checked in transfer"
+                },
+                {
+                    "swc_id": "SWC-104",
+                    "line_start": 60,
+                    "line_end": 63,
+                    "description": "Unchecked call: treasury.call return value not checked in transferFrom"
+                }
+            ]
+        },
+        {
+            "file": "payment_channel.sol",
+            "category": "positive",
+            "solc": "0.8.28",
+            "instances": [
+                {
+                    "swc_id": "SWC-107",
+                    "line_start": 28,
+                    "line_end": 35,
+                    "description": "Reentrancy: ETH sent L33 before usedSignatures update L35"
+                },
+                {
+                    "swc_id": "SWC-104",
+                    "line_start": 39,
+                    "line_end": 42,
+                    "description": "Unchecked call: sender.call return value not checked in claimTimeout"
+                }
+            ]
+        },
+        {
+            "file": "token_swap.sol",
+            "category": "positive",
+            "solc": "0.8.28",
+            "instances": [
+                {
+                    "swc_id": "SWC-107",
+                    "line_start": 29,
+                    "line_end": 44,
+                    "description": "Reentrancy: ETH sent L37 before reserve state update L41-43"
+                }
+            ]
+        },
+        {
+            "file": "flash_loan.sol",
+            "category": "positive",
+            "solc": "0.8.28",
+            "instances": [
+                {
+                    "swc_id": "SWC-107",
+                    "line_start": 27,
+                    "line_end": 42,
+                    "description": "Reentrancy: borrower callback L33 before repayment check L39-42"
+                }
+            ]
+        },
+        {
+            "file": "safe_token.sol",
+            "category": "negative",
+            "solc": "0.8.28",
+            "instances": []
+        },
+        {
+            "file": "oz_vault.sol",
+            "category": "negative",
+            "solc": "0.8.28",
+            "instances": []
+        },
+        {
+            "file": "safe_erc20.sol",
+            "category": "negative",
+            "solc": "0.8.28",
+            "instances": []
+        },
+        {
+            "file": "safe_ownable.sol",
+            "category": "negative",
+            "solc": "0.8.28",
+            "instances": []
+        },
+        {
+            "file": "safe_escrow.sol",
+            "category": "negative",
+            "solc": "0.8.28",
+            "instances": []
+        },
+        {
+            "file": "safe_payment_splitter.sol",
+            "category": "negative",
+            "solc": "0.8.28",
+            "instances": []
+        },
+        {
+            "file": "safe_timelock.sol",
+            "category": "negative",
+            "solc": "0.8.28",
+            "instances": []
+        },
+        {
+            "file": "verified_auction.sol",
+            "category": "negative",
+            "solc": "0.8.28",
+            "instances": []
+        },
+        {
+            "file": "verified_staking.sol",
+            "category": "negative",
+            "solc": "0.8.28",
+            "instances": []
+        },
+        {
+            "file": "verified_vesting.sol",
+            "category": "negative",
+            "solc": "0.8.28",
+            "instances": []
+        },
+        {
+            "file": "verified_crowdfund.sol",
+            "category": "negative",
+            "solc": "0.8.28",
+            "instances": []
+        },
+        {
+            "file": "verified_multisig.sol",
+            "category": "negative",
+            "solc": "0.8.28",
+            "instances": []
+        },
+        {
+            "file": "safe_erc20_standard.sol",
+            "category": "negative",
+            "solc": "0.8.28",
+            "instances": []
+        },
+        {
+            "file": "safe_payment_channel.sol",
+            "category": "negative",
+            "solc": "0.8.28",
+            "instances": []
+        }
+    ]
+}

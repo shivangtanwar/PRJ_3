@@ -1,0 +1,15 @@
+# GuardChain dependencies
+# Frozen per Eval Spec v4 — do not upgrade mid-experiment
+
+# Core
+dataclasses-json==0.6.7
+
+# Reporting
+jinja2==3.1.5
+markdown==3.7.0
+
+# Evaluation
+scipy==1.14.1
+
+# Dev/Test
+pytest==8.3.4
